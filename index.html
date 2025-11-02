@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rugmate / Soulpair</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tilt+Prism&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a url('background.jpg') center/cover no-repeat fixed;
+            color: #d4d4d4;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: url('logo.png') center/contain no-repeat;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #fff;
+              font-family: "Tilt Prism", sans-serif;
+
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.1em;
+            color: #888;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .twitter-link {
+            display: inline-block;
+            color: #666;
+            text-decoration: none;
+            padding: 8px 20px;
+            border: 1px solid #333;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        .twitter-link:hover {
+            color: #fff;
+            border-color: #666;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .main-ritual {
+            background: rgb(41 31 21 / 90%);
+            border: 1px solid #333;
+            padding: 50px 40px;
+            margin: 60px 0;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .ritual-title {
+            text-align: center;
+            font-size: 1.8em;
+            color: #fff;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .input-section {
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #888;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        .wallet-input {
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            transition: all 0.3s;
+        }
+
+        .wallet-input:focus {
+            outline: none;
+            border-color: #666;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: #1a1a1a;
+            border: 1px solid #444;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: #2a2a2a;
+            border-color: #666;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+        }
+
+        .btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .ritual-log {
+            background: #000;
+            border: 1px solid #222;
+            padding: 30px;
+            margin: 40px 0;
+            min-height: 200px;
+            font-size: 0.95em;
+        }
+
+        .log-line {
+            color: #666;
+            margin: 8px 0;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .log-line.active {
+            color: #fff;
+        }
+
+        .pairing-result {
+            background: rgba(30, 30, 30, 0.95);
+            border: 2px solid #444;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 1.5em;
+            color: #fff;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .wallet-pair {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .wallet-box {
+            background: #000;
+            border: 1px solid #333;
+            padding: 20px 30px;
+            min-width: 250px;
+        }
+
+        .wallet-label {
+            color: #666;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .wallet-address {
+            color: #fff;
+            font-size: 1.1em;
+            word-break: break-all;
+        }
+
+        .bond-symbol {
+            font-size: 2em;
+            color: #444;
+        }
+
+        .soulbond-status {
+            background: rgba(40, 40, 40, 0.9);
+            border: 1px solid #555;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .status-text {
+            text-align: center;
+            color: #888;
+            line-height: 1.8;
+            font-size: 1em;
+            margin: 10px 0;
+        }
+
+        .monitoring-feed {
+            background: #000;
+            border: 1px solid #222;
+            padding: 20px;
+            margin: 30px 0;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .monitor-line {
+            color: #555;
+            font-size: 0.85em;
+            margin: 5px 0;
+        }
+
+        .info-text {
+            text-align: center;
+            color: #666;
+            font-size: 0.85em;
+            margin: 30px 0;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tooltip {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(10, 10, 10, 0.98);
+            border: 2px solid #444;
+            padding: 40px;
+            max-width: 500px;
+            z-index: 1000;
+            box-shadow: 0 0 100px rgba(0, 0, 0, 0.9);
+        }
+
+        .tooltip-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+        }
+
+        .tooltip h3 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            letter-spacing: 2px;
+        }
+
+        .tooltip p {
+            color: #888;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .close-tooltip {
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"></div>
+            <h1>RUGMATE / SOULPAIR</h1>
+            <p class="tagline">Two wallets, one fate.</p>
+            <a href="https://x.com/RugmateSol" target="_blank" class="twitter-link">@RugmateSol</a>
+        </header>
+
+        <div id="unpaired-view" class="main-ritual">
+            <h2 class="ritual-title">The Pairing Ritual</h2>
+            
+            <div class="input-section">
+                <label class="input-label">ENTER YOUR WALLET ADDRESS</label>
+                <input type="text" id="walletInput" class="wallet-input" placeholder="Enter Solana wallet address..." />
+            </div>
+
+            <div class="button-group">
+                <button class="btn" id="requestPairingBtn">Request Pairing</button>
+                <button class="btn" id="infoBtn">What is this?</button>
+            </div>
+
+            <div class="info-text">
+                Or manually pair with a known wallet by entering their address first
+            </div>
+        </div>
+
+        <div id="pairing-view" class="main-ritual hidden">
+            <h2 class="ritual-title">Ritual in Progress</h2>
+            <div class="ritual-log" id="ritualLog"></div>
+        </div>
+
+        <div id="paired-view" class="main-ritual hidden">
+            <div class="pairing-result">
+                <h3 class="result-title">SOULBOND ESTABLISHED</h3>
+                <div class="wallet-pair">
+                    <div class="wallet-box">
+                        <div class="wallet-label">YOU</div>
+                        <div class="wallet-address" id="yourWallet"></div>
+                    </div>
+                    <div class="bond-symbol">⛓</div>
+                    <div class="wallet-box">
+                        <div class="wallet-label">YOUR RUGMATE</div>
+                        <div class="wallet-address" id="rugmateWallet"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="soulbond-status">
+                <p class="status-text">Your sells are now linked.</p>
+                <p class="status-text">If your partner exits first, your next transaction will be taxed.</p>
+                <p class="status-text">Hold steady.</p>
+                <p class="status-text">Observe.</p>
+                <p class="status-text">Stay connected.</p>
+            </div>
+
+            <div class="monitoring-feed" id="monitoringFeed"></div>
+
+            <div class="button-group">
+                <button class="btn" id="revokeBtn">Revoke Pair</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tooltipOverlay" class="tooltip-overlay hidden"></div>
+    <div id="tooltip" class="tooltip hidden">
+        <h3>THE RUGMATE PROTOCOL</h3>
+        <p>Rugmate links two wallets in an eternal bond on-chain.</p>
+        <p>Your exit affects your partner's tax fate. If you sell and they hold, you pay the price. If they sell first, you bear the burden.</p>
+        <p>Once paired, your fates are intertwined.</p>
+        <p>Proceed with caution.</p>
+        <button class="btn close-tooltip" id="closeTooltip">Understood</button>
+    </div>
+
+    <script>
+        const state = {
+            wallet: null,
+            rugmate: null,
+            paired: false
+        };
+
+        const ritualMessages = [
+            '> Initializing pairing protocol...',
+            '> Scanning the chain for compatible souls...',
+            '> Evaluating sell patterns...',
+            '> Analyzing transaction history...',
+            '> Matching on greed index...',
+            '> Cross-referencing wallet behavior...',
+            '> Calculating fate coefficient...',
+            '> Rugmate located.',
+            '> Establishing soulbond...',
+            '> Connection sealed.'
+        ];
+
+        const monitoringMessages = [
+            '> Monitoring partner...',
+            '> Activity detected: wallet still holding.',
+            '> Status: Connection stable.',
+            '> Scanning blockchain activity...',
+            '> No sell detected. Bond maintained.',
+            '> Partner wallet status: Active.',
+            '> Fate remains intertwined.',
+            '> System monitoring continues...'
+        ];
+
+        function generateWallet() {
+            // Solana addresses are base58 encoded, typically 32-44 characters
+            const chars = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'; // base58 alphabet (no 0, O, I, l)
+            let wallet = '';
+            const length = 44; // Standard Solana address length
+            for (let i = 0; i < length; i++) {
+                wallet += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return wallet;
+        }
+
+        function shortenWallet(wallet) {
+            return `${wallet.slice(0, 4)}...${wallet.slice(-4)}`;
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem('rugmate_state');
+            if (saved) {
+                const data = JSON.parse(saved);
+                state.wallet = data.wallet;
+                state.rugmate = data.rugmate;
+                state.paired = data.paired;
+                
+                if (state.paired) {
+                    showPairedView();
+                }
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('rugmate_state', JSON.stringify(state));
+        }
+
+        async function startPairing() {
+            const input = document.getElementById('walletInput').value.trim();
+            
+            if (!input || input.length < 32) {
+                alert('Please enter a valid Solana wallet address (32-44 characters)');
+                return;
+            }
+
+            state.wallet = input;
+            
+            document.getElementById('unpaired-view').classList.add('hidden');
+            document.getElementById('pairing-view').classList.remove('hidden');
+
+            const log = document.getElementById('ritualLog');
+            log.innerHTML = '';
+
+            for (let i = 0; i < ritualMessages.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, 800));
+                const line = document.createElement('div');
+                line.className = 'log-line';
+                if (i === ritualMessages.length - 1) {
+                    line.classList.add('active');
+                }
+                line.textContent = ritualMessages[i];
+                log.appendChild(line);
+                log.scrollTop = log.scrollHeight;
+            }
+
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            state.rugmate = generateWallet();
+            state.paired = true;
+            saveState();
+            showPairedView();
+        }
+
+        function showPairedView() {
+            document.getElementById('unpaired-view').classList.add('hidden');
+            document.getElementById('pairing-view').classList.add('hidden');
+            document.getElementById('paired-view').classList.remove('hidden');
+
+            document.getElementById('yourWallet').textContent = shortenWallet(state.wallet);
+            document.getElementById('rugmateWallet').textContent = shortenWallet(state.rugmate);
+
+            startMonitoring();
+        }
+
+        function startMonitoring() {
+            const feed = document.getElementById('monitoringFeed');
+            
+            function addMonitorLine() {
+                const line = document.createElement('div');
+                line.className = 'monitor-line';
+                line.textContent = monitoringMessages[Math.floor(Math.random() * monitoringMessages.length)];
+                feed.appendChild(line);
+                feed.scrollTop = feed.scrollHeight;
+
+                if (feed.children.length > 20) {
+                    feed.removeChild(feed.firstChild);
+                }
+            }
+
+            addMonitorLine();
+            setInterval(addMonitorLine, 4000);
+        }
+
+        function revokePair() {
+            if (confirm('Are you certain you wish to sever the soulbond?')) {
+                state.wallet = null;
+                state.rugmate = null;
+                state.paired = false;
+                localStorage.removeItem('rugmate_state');
+                
+                document.getElementById('paired-view').classList.add('hidden');
+                document.getElementById('unpaired-view').classList.remove('hidden');
+                document.getElementById('walletInput').value = '';
+            }
+        }
+
+        function showTooltip() {
+            document.getElementById('tooltipOverlay').classList.remove('hidden');
+            document.getElementById('tooltip').classList.remove('hidden');
+        }
+
+        function hideTooltip() {
+            document.getElementById('tooltipOverlay').classList.add('hidden');
+            document.getElementById('tooltip').classList.add('hidden');
+        }
+
+        document.getElementById('requestPairingBtn').addEventListener('click', startPairing);
+        document.getElementById('revokeBtn').addEventListener('click', revokePair);
+        document.getElementById('infoBtn').addEventListener('click', showTooltip);
+        document.getElementById('closeTooltip').addEventListener('click', hideTooltip);
+        document.getElementById('tooltipOverlay').addEventListener('click', hideTooltip);
+
+        document.getElementById('walletInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                startPairing();
+            }
+        });
+
+        loadState();
+    </script>
+</body>
+</html>
